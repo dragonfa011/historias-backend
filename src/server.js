@@ -1,0 +1,2 @@
+import 'dotenv/config'; import app from './app.js'; import { connectDatabase } from './config/database.js'; import { ensureSuperAdmin } from './utils/createSuperAdmin.js';
+const port=process.env.PORT||3000;connectDatabase().then(async()=>{await ensureSuperAdmin();app.listen(port,()=>console.log(`Servidor ejecutándose en puerto ${port}`));}).catch(err=>{console.error('No se pudo iniciar el servidor:',err.message);process.exit(1);});
